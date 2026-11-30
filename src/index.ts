@@ -8,7 +8,7 @@ let aplikasiAktif: boolean = true;
 // tipe data untuk satu alat pendakian
 interface Alat {
   id: string;
-  nama: string;
+  nama: string; 
   kategori: string;
   harga: number; // harga sewa per hari
   stok: number;
