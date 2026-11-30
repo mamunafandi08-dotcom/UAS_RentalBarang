@@ -4,7 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "tsc && node dist/FiturMenuUtama.js"
   },
   "keywords": [],
   "author": "",
@@ -15,6 +16,7 @@
     "@types/readline-sync": "^1.4.8"
   },
   "dependencies": {
+    "readline-sync": "^1.4.10",
     "typescript": "^7.0.2"
   }
 }
