@@ -1,55 +1,188 @@
 // SIPENDAKI - Sistem Informasi Penyewaan Alat Pendakian
-// Progress 1: program pengantar (Hello console + struktur data + tampilan menu)
 
-// Entitas data utama
+import * as readlineSync from "readline-sync";
+
+const SIPENDAKI: string = "SIPENDAKI";
+let aplikasiAktif: boolean = true;
+
+// tipe data untuk satu alat pendakian
 interface Alat {
   id: string;
   nama: string;
   kategori: string;
-  hargaPerHari: number;
+  harga: number; // harga sewa per hari
   stok: number;
   tersedia: boolean;
 }
 
-// Data awal
-const daftarAlat: Alat[] = [
-  { id: "TND-01", nama: "Tenda Dome 6 Orang", kategori: "Tenda", hargaPerHari: 50000, stok: 5, tersedia: true },
-  { id: "TAS-01", nama: "Carrier 60L", kategori: "Tas", hargaPerHari: 30000, stok: 8, tersedia: true },
-  { id: "SLP-01", nama: "Sleeping Bag", kategori: "Tidur", hargaPerHari: 15000, stok: 10, tersedia: true },
-  { id: "KMP-01", nama: "Kompor Portable", kategori: "Masak", hargaPerHari: 10000, stok: 0, tersedia: false },
-]; 
-// Menampilkan judul aplikasi
-function tampilkanJudul(): void {
-  console.log("========================================");
-  console.log("  SIPENDAKI");
-  console.log("  Sistem Informasi Penyewaan Alat Pendakian");
-  console.log("========================================");
-  console.log("Hello console! Aplikasi siap dijalankan.\n");
-  console.log("Lora PR")
-} 
-
-// Menampilkan daftar alat satu baris per alat (pakai perulangan for)
-function tampilkanDaftarAlat(): void {
-  console.log("Daftar alat saat ini:");
-  for (let i = 0; i < daftarAlat.length; i++) {
-    const a = daftarAlat[i];
-    if (a === undefined) continue; // pengaman untuk mode TypeScript ketat
-    const status = a.tersedia ? "Tersedia" : "Habis";
-    console.log(
-      (i + 1) + ". " + a.id + " | " + a.nama + " | " + a.kategori +
-      " | Harga/hari: " + a.hargaPerHari + " | Stok: " + a.stok + " | " + status
-    );
-  }
-
-  console.log("3. Ubah harga / stok");
-  console.log("4. Hapus alat");
-  console.log("5. Cari / filter alat");
-  console.log("6. Simulasi sewa");
-  console.log("0. Keluar");
-  console.log("Agus pr");
+// fungsi bantu untuk meminta input dari pengguna
+function tanya(pesan: string): string {
+  return readlineSync.question(pesan).trim();
 }
 
-tampilkanJudul();
-tampilkanDaftarAlat(); 
+// inisialisasi array daftarAlat berisi data awal alat pendakian
+const daftarAlat: Alat[] = [
+  { id: "A01", nama: "Tenda Dome 4 Orang", kategori: "Tenda", harga: 50000, stok: 5, tersedia: true },
+  { id: "A02", nama: "Carrier 60L", kategori: "Tas", harga: 30000, stok: 8, tersedia: true },
+  { id: "A03", nama: "Sleeping Bag", kategori: "Perlengkapan Tidur", harga: 15000, stok: 10, tersedia: true },
+  { id: "A04", nama: "Kompor Portable", kategori: "Alat Masak", harga: 10000, stok: 0, tersedia: false },
+  { id: "A05", nama: "Headlamp", kategori: "Penerangan", harga: 8000, stok: 12, tersedia: true },
+  { id: "A06", nama: "Trekking Pole", kategori: "Aksesoris", harga: 12000, stok: 6, tersedia: true },
+];
 
-console.log('AFFAND PR')
+// tampilkan menu
+function tampilkanMenu(): void {
+  console.log("\n=========================================");
+  console.log(`               ${SIPENDAKI}`);
+  console.log("Sistem Informasi Penyewaan Alat Pendakian");
+  console.log("=========================================");
+  console.log("1. Tambah Alat");
+  console.log("2. Lihat Daftar Alat");
+  console.log("3. Ubah Harga / Stok");
+  console.log("4. Hapus Alat");
+  console.log("5. Cari / Filter Alat");
+  console.log("6. Simulasi Sewa");
+  console.log("0. Keluar");
+  console.log("=========================================");
+}
+
+// =========================================================
+// FITUR CREATE (TAMBAH ALAT)
+// Dibuat oleh : Ma'mun Afandi
+
+// =========================================================
+
+// fungsi bantu: cek bilangan bulat tidak negatif
+function bulatTidakNegatif(teks: string): boolean {
+  const angka: number = Number(teks);
+  return teks !== "" && Number.isInteger(angka) && angka >= 0;
+}
+
+function tambahAlat(): void {
+  console.log("\n--- Tambah Alat ---");
+
+  // Input ID alat
+  const id: string = tanya("ID alat (contoh: A07): ");
+
+  // Decision: ID kosong atau sudah dipakai alat lain?
+  if (id === "" || daftarAlat.some((a) => a.id === id)) {
+    // Ya -> tampilkan pesan kesalahan -> kembali ke menu (M)
+    console.log("[PERINGATAN] ID kosong atau sudah digunakan alat lain! Kembali ke menu.");
+    return;
+  }
+
+  // Tidak -> input nama, kategori, harga sewa per hari, dan stok
+  let nama: string, kategori: string, hargaTeks: string, stokTeks: string;
+  let valid: boolean;
+
+  do {
+    nama = tanya("Nama alat: ");
+    kategori = tanya("Kategori: ");
+    hargaTeks = tanya("Harga sewa per hari (Rp): ");
+    stokTeks = tanya("Stok: ");
+
+    // Decision: nama & kategori terisi, harga & stok bilangan bulat tidak negatif?
+    valid =
+      nama !== "" &&
+      kategori !== "" &&
+      bulatTidakNegatif(hargaTeks) &&
+      bulatTidakNegatif(stokTeks);
+
+    // Tidak -> pesan input tidak valid -> input ulang
+    if (!valid) {
+      console.log("[PERINGATAN] Input tidak valid! Nama & kategori harus diisi, harga & stok harus bilangan bulat tidak negatif. Silakan input ulang.\n");
+    }
+  } while (!valid);
+
+  const harga: number = Number(hargaTeks);
+  const stok: number = Number(stokTeks);
+
+  // Decision: stok lebih dari 0?
+  let tersedia: boolean;
+  if (stok > 0) {
+    tersedia = true;   // Ya
+  } else {
+    tersedia = false;  // Tidak
+  }
+
+  // Simpan alat baru ke array daftarAlat
+  daftarAlat.push({ id, nama, kategori, harga, stok, tersedia });
+
+  // Tampilkan pesan berhasil ditambahkan -> kembali ke menu (M)
+  console.log(`[BERHASIL] Alat "${nama}" berhasil ditambahkan.`);
+}
+
+// =========================================================
+// AKHIR FITUR CREATE
+// =========================================================
+
+// fungsi fitur lain (masih kerangka / placeholder)
+function lihatDaftarAlat(): void {
+  console.log("[INFO] Fitur Lihat Daftar Alat belum dibuat.");
+}
+
+function ubahAlat(): void {
+  console.log("[INFO] Fitur Ubah Harga / Stok belum dibuat.");
+}
+
+function hapusAlat(): void {
+  console.log("[INFO] Fitur Hapus Alat belum dibuat.");
+}
+
+function cariAlat(): void {
+  console.log("[INFO] Fitur Cari / Filter Alat belum dibuat.");
+}
+
+function simulasiSewa(): void {
+  console.log("[INFO] Fitur Simulasi Sewa belum dibuat.");
+}
+
+// fungsi utama: menjalankan menu berulang sampai pengguna memilih keluar (0)
+function main(): void {
+  while (aplikasiAktif) {
+    tampilkanMenu();
+
+    // meminta input pilihan menu dari pengguna
+    const pilihan: string = tanya("Masukkan nomor menu (0-6): ");
+
+    // memilih fitur berdasarkan input pengguna
+    switch (pilihan) {
+      case "1":
+        tambahAlat();
+        break;
+
+      case "2":
+        lihatDaftarAlat();
+        break;
+
+      case "3":
+        ubahAlat();
+        break;
+
+      case "4":
+        hapusAlat();
+        break;
+
+      case "5":
+        cariAlat();
+        break;
+
+      case "6":
+        simulasiSewa();
+        break;
+
+      case "0":
+        // perulangan menu berhenti
+        aplikasiAktif = false;
+        break;
+
+      default:
+        console.log("[PERINGATAN] Pilihan menu tidak valid! Masukkan angka 0 sampai 6.");
+        break;
+    }
+  }
+
+  console.log(`\nTerima kasih telah menggunakan ${SIPENDAKI}. Sampai jumpa!`);
+}
+
+main();
