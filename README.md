@@ -8,29 +8,32 @@ Anggota Kelompok:
 
 Pembagian Tugas Masing-Masing Anggota Kelompok:
 
-MA'MUN AFANDI IMADUDIN
--
--
--
+MA'MUN AFANDI IMADUDIN (@afaaand_): Create
+- Penyusunan laporan  
+- Penambahan fitur fungsi data alat 
+- Membuat validasi pada proses input data alat  
+- Penambahan fitur fungsi untuk menghapus data alat 
+- Mengembangkan fungsi pencarian dan penyaringan data alat 
+- Penambahanfitur simulasi proses penyewaan alat 
 
-LAURA ELVINA SAFIRA RAMADANI
--
--
--
+LAURA ELVINA SAFIRA RAMADANI (@lorasaff): Read
+- Penyusunan laporan 
+- Penambahan fungsi tampilan semua data alat berdasarkan ID 
+- Penyusunan README 
+- Penambahan fitur fungsi untuk menghapus data alat 
+- Mengembangkan fungsi pencarian dan penyaringan data alat 
+- Penambahanfitur simulasi proses penyewaan alat 
 
-AGUS DANIEL SIMORANGKIR
--
--
--
+AGUS DANIEL SIMORANGKIR (@agusdaniel21): Update
+- Penyusunan laporan 
+- Penambahan fungsi memperbarui harga dan stok 
+- Membuat validasi terhadap data yang diperbarui  
+- Penambahan fitur fungsi untuk menghapus data alat 
+- Mengembangkan fungsi pencarian dan penyaringan data alat 
+- Penambahanfitur simulasi proses penyewaan alat 
 
-1.1 Deskripsi Masalah
+- Link Laporan:
+https://1drv.ms/w/c/129406db45ad865b/IQCeNt_DTj8eTrxex_ngSaT_AdKbzA32OF6msdnfnFokymQ 
 
-1.2 Decomposition (awal)
-
-1.3 Pattern Recognition 
-
-1.4 Abstraction (Abstraksi)
-
-1.5  Algorithmic Thinking (Berpikir Algoritmik) 
-
-3.2 Rencana Pembagian Tugas Anggota
+- Link Repository:
+https://github.com/mamunafandi08-dotcom/UAS_RentalBarang 
