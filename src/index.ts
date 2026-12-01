@@ -116,10 +116,87 @@ function tambahAlat(): void {
 // AKHIR FITUR CREATE
 // =========================================================
 
-// fungsi fitur lain (masih kerangka / placeholder)
-function lihatDaftarAlat(): void {
-  console.log("[INFO] Fitur Lihat Daftar Alat belum dibuat.");
+// =========================================================
+// FITUR READ (LIHAT DAFTAR ALAT)
+// Dibuat oleh : Laura Elvina Safira Ramadani
+// =========================================================
+
+// mencari satu alat berdasarkan ID
+function cariAlatBerdasarkanId(id: string): Alat | undefined {
+  return daftarAlat.find((alat) => alat.id.toUpperCase() === id.toUpperCase());
 }
+
+// menampilkan seluruh data alat dalam bentuk tabel (menelusuri array dari awal sampai akhir)
+function tampilkanTabelAlat(): void {
+  const garis: string = "-".repeat(77);
+
+  console.log("\n" + garis);
+  console.log(
+    "ID".padEnd(6) +
+      "Nama".padEnd(24) +
+      "Kategori".padEnd(21) +
+      "Harga/Hari".padEnd(12) +
+      "Stok".padEnd(6) +
+      "Status"
+  );
+  console.log(garis);
+
+  for (const alat of daftarAlat) {
+    console.log(
+      alat.id.padEnd(6) +
+        alat.nama.padEnd(24) +
+        alat.kategori.padEnd(21) +
+        String(alat.harga).padEnd(12) +
+        String(alat.stok).padEnd(6) +
+        (alat.tersedia ? "Tersedia" : "Habis")
+    );
+  }
+
+  console.log(garis);
+}
+
+// menampilkan detail lengkap satu alat
+function tampilkanDetailAlat(alat: Alat): void {
+  console.log("\n========== DETAIL ALAT ==========");
+  console.log(`ID          : ${alat.id}`);
+  console.log(`Nama        : ${alat.nama}`);
+  console.log(`Kategori    : ${alat.kategori}`);
+  console.log(`Harga/Hari  : ${alat.harga}`);
+  console.log(`Stok        : ${alat.stok}`);
+  console.log(`Status      : ${alat.tersedia ? "Tersedia" : "Habis"}`);
+  console.log("=================================");
+}
+
+// fitur Read: tampilkan semua data, lalu lihat detail berdasarkan ID
+function lihatDaftarAlat(): void {
+  if (daftarAlat.length === 0) {
+    console.log("\n[INFO] Belum ada data alat.");
+    return;
+  }
+
+  tampilkanTabelAlat();
+
+  const id: string = tanya("Masukkan ID alat untuk melihat detail (kosongkan untuk kembali): ");
+
+  if (id === "") {
+    return;
+  }
+
+  const alat: Alat | undefined = cariAlatBerdasarkanId(id);
+
+  if (alat === undefined) {
+    console.log("\n[PERINGATAN] Alat tidak ditemukan.");
+    return;
+  }
+
+  tampilkanDetailAlat(alat);
+}
+
+// =========================================================
+// AKHIR FITUR READ
+// =========================================================
+
+// fungsi fitur lain (masih kerangka / placeholder)
 
 function ubahAlat(): void {
   console.log("[INFO] Fitur Ubah Harga / Stok belum dibuat.");
