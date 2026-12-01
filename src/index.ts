@@ -2,13 +2,13 @@
 
 import * as readlineSync from "readline-sync";
 
-const SIPENDAKI: string = "SIPENDAKI"; 
+const SIPENDAKI: string = "SIPENDAKI";
 let aplikasiAktif: boolean = true;
 
 // tipe data untuk satu alat pendakian
 interface Alat {
   id: string;
-  nama: string;
+  nama: string; 
   kategori: string;
   harga: number; // harga sewa per hari
   stok: number;
@@ -46,14 +46,157 @@ function tampilkanMenu(): void {
   console.log("=========================================");
 }
 
-// fungsi-fungsi fitur (masih kerangka / placeholder)
-function tambahAlat(): void {
-  console.log("[INFO] Fitur Tambah Alat belum dibuat.");
+// =========================================================
+// FITUR CREATE (TAMBAH ALAT)
+// Dibuat oleh : Ma'mun Afandi
+
+// =========================================================
+
+// fungsi bantu: cek bilangan bulat tidak negatif
+function bulatTidakNegatif(teks: string): boolean {
+  const angka: number = Number(teks);
+  return teks !== "" && Number.isInteger(angka) && angka >= 0;
 }
 
-function lihatDaftarAlat(): void {
-  console.log("[INFO] Fitur Lihat Daftar Alat belum dibuat.");
+function tambahAlat(): void {
+  console.log("\n--- Tambah Alat ---");
+
+  // Input ID alat
+  const id: string = tanya("ID alat (contoh: A07): ");
+
+  // Decision: ID kosong atau sudah dipakai alat lain?
+  if (id === "" || daftarAlat.some((a) => a.id === id)) {
+    // Ya -> tampilkan pesan kesalahan -> kembali ke menu (M)
+    console.log("[PERINGATAN] ID kosong atau sudah digunakan alat lain! Kembali ke menu.");
+    return;
+  }
+
+  // Tidak -> input nama, kategori, harga sewa per hari, dan stok
+  let nama: string, kategori: string, hargaTeks: string, stokTeks: string;
+  let valid: boolean;
+
+  do {
+    nama = tanya("Nama alat: ");
+    kategori = tanya("Kategori: ");
+    hargaTeks = tanya("Harga sewa per hari (Rp): ");
+    stokTeks = tanya("Stok: ");
+
+    // Decision: nama & kategori terisi, harga & stok bilangan bulat tidak negatif?
+    valid =
+      nama !== "" &&
+      kategori !== "" &&
+      bulatTidakNegatif(hargaTeks) &&
+      bulatTidakNegatif(stokTeks);
+
+    // Tidak -> pesan input tidak valid -> input ulang
+    if (!valid) {
+      console.log("[PERINGATAN] Input tidak valid! Nama & kategori harus diisi, harga & stok harus bilangan bulat tidak negatif. Silakan input ulang.\n");
+    }
+  } while (!valid);
+
+  const harga: number = Number(hargaTeks);
+  const stok: number = Number(stokTeks);
+
+  // Decision: stok lebih dari 0?
+  let tersedia: boolean;
+  if (stok > 0) {
+    tersedia = true;   // Ya
+  } else {
+    tersedia = false;  // Tidak
+  }
+
+  // Simpan alat baru ke array daftarAlat
+  daftarAlat.push({ id, nama, kategori, harga, stok, tersedia });
+
+  // Tampilkan pesan berhasil ditambahkan -> kembali ke menu (M)
+  console.log(`[BERHASIL] Alat "${nama}" berhasil ditambahkan.`);
 }
+
+// =========================================================
+// AKHIR FITUR CREATE
+// =========================================================
+
+// =========================================================
+// FITUR READ (LIHAT DAFTAR ALAT)
+// Dibuat oleh : Laura Elvina Safira Ramadani
+// =========================================================
+
+// mencari satu alat berdasarkan ID
+function cariAlatBerdasarkanId(id: string): Alat | undefined {
+  return daftarAlat.find((alat) => alat.id.toUpperCase() === id.toUpperCase());
+}
+
+// menampilkan seluruh data alat dalam bentuk tabel (menelusuri array dari awal sampai akhir)
+function tampilkanTabelAlat(): void {
+  const garis: string = "-".repeat(77);
+
+  console.log("\n" + garis);
+  console.log(
+    "ID".padEnd(6) +
+      "Nama".padEnd(24) +
+      "Kategori".padEnd(21) +
+      "Harga/Hari".padEnd(12) +
+      "Stok".padEnd(6) +
+      "Status"
+  );
+  console.log(garis);
+
+  for (const alat of daftarAlat) {
+    console.log(
+      alat.id.padEnd(6) +
+        alat.nama.padEnd(24) +
+        alat.kategori.padEnd(21) +
+        String(alat.harga).padEnd(12) +
+        String(alat.stok).padEnd(6) +
+        (alat.tersedia ? "Tersedia" : "Habis")
+    );
+  }
+
+  console.log(garis);
+}
+
+// menampilkan detail lengkap satu alat
+function tampilkanDetailAlat(alat: Alat): void {
+  console.log("\n========== DETAIL ALAT ==========");
+  console.log(`ID          : ${alat.id}`);
+  console.log(`Nama        : ${alat.nama}`);
+  console.log(`Kategori    : ${alat.kategori}`);
+  console.log(`Harga/Hari  : ${alat.harga}`);
+  console.log(`Stok        : ${alat.stok}`);
+  console.log(`Status      : ${alat.tersedia ? "Tersedia" : "Habis"}`);
+  console.log("=================================");
+}
+
+// fitur Read: tampilkan semua data, lalu lihat detail berdasarkan ID
+function lihatDaftarAlat(): void {
+  if (daftarAlat.length === 0) {
+    console.log("\n[INFO] Belum ada data alat.");
+    return;
+  }
+
+  tampilkanTabelAlat();
+
+  const id: string = tanya("Masukkan ID alat untuk melihat detail (kosongkan untuk kembali): ");
+
+  if (id === "") {
+    return;
+  }
+
+  const alat: Alat | undefined = cariAlatBerdasarkanId(id);
+
+  if (alat === undefined) {
+    console.log("\n[PERINGATAN] Alat tidak ditemukan.");
+    return;
+  }
+
+  tampilkanDetailAlat(alat);
+}
+
+// =========================================================
+// AKHIR FITUR READ
+// =========================================================
+
+// fungsi fitur lain (masih kerangka / placeholder)
 
 function ubahAlat(): void {
   console.log("[INFO] Fitur Ubah Harga / Stok belum dibuat.");
@@ -109,8 +252,8 @@ function main(): void {
         // perulangan menu berhenti
         aplikasiAktif = false;
         break;
-      default:
 
+      default:
         console.log("[PERINGATAN] Pilihan menu tidak valid! Masukkan angka 0 sampai 6.");
         break;
     }
