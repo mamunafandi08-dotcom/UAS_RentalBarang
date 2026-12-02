@@ -325,10 +325,104 @@ function hapusAlat(): void {
 // AKHIR FITUR DELETE
 // =========================================================
 
+// =========================================================
+// FITUR SEARCH (CARI / FILTER ALAT)
+// =========================================================
+
+// menampilkan tabel dari array hasil pencarian/filter (bukan seluruh daftarAlat)
+function tampilkanTabelHasil(hasil: Alat[]): void {
+  const garis: string = "-".repeat(77);
+
+  console.log("\n" + garis);
+  console.log(
+    "ID".padEnd(6) +
+      "Nama".padEnd(24) +
+      "Kategori".padEnd(21) +
+      "Harga/Hari".padEnd(12) +
+      "Stok".padEnd(6) +
+      "Status"
+  );
+  console.log(garis);
+
+  for (const alat of hasil) {
+    console.log(
+      alat.id.padEnd(6) +
+        alat.nama.padEnd(24) +
+        alat.kategori.padEnd(21) +
+        String(alat.harga).padEnd(12) +
+        String(alat.stok).padEnd(6) +
+        (alat.tersedia ? "Tersedia" : "Habis")
+    );
+  }
+
+  console.log(garis);
+}
+
+// menampilkan jumlah hasil dan tabel, atau pesan bila tidak ada yang cocok
+function tampilkanHasilCari(hasil: Alat[]): void {
+  if (hasil.length === 0) {
+    console.log("\n[INFO] Data tidak ditemukan.");
+    return;
+  }
+
+  console.log(`\n[INFO] Ditemukan ${hasil.length} alat.`);
+  tampilkanTabelHasil(hasil);
+}
 
 function cariAlat(): void {
-  console.log("[INFO] Fitur Cari / Filter Alat belum dibuat.");
+  console.log("\n--- Cari / Filter Alat ---");
+
+  // Tampilkan tiga pilihan: 1. Cari nama/kategori, 2. Alat tersedia, 3. Alat habis
+  console.log("1. Cari nama/kategori");
+  console.log("2. Alat tersedia");
+  console.log("3. Alat habis");
+
+  // Input pilihan
+  const pilihan: string = tanya("Pilih (1-3): ");
+
+  let hasil: Alat[];
+
+  // Decision: pilihan = 1 (cari)?
+  if (pilihan === "1") {
+    // Ya -> input kata kunci
+    let kataKunci: string;
+
+    do {
+      kataKunci = tanya("Kata kunci (nama/kategori): ");
+
+      // Decision: kata kunci kosong?
+      // Ya -> pesan peringatan -> input ulang
+      if (kataKunci === "") {
+        console.log("[PERINGATAN] Kata kunci tidak boleh kosong! Silakan input ulang.");
+      }
+    } while (kataKunci === "");
+
+    // Tidak -> saring array: nama atau kategori memuat kata kunci (tanpa membedakan huruf besar/kecil)
+    const kunci: string = kataKunci.toLowerCase();
+    hasil = daftarAlat.filter(
+      (alat) =>
+        alat.nama.toLowerCase().includes(kunci) ||
+        alat.kategori.toLowerCase().includes(kunci)
+    );
+  } else if (pilihan === "2" || pilihan === "3") {
+    // Decision: pilihan = 2 atau 3 (filter)?
+    // Ya -> saring array berdasarkan nilai tersedia (true bila pilihan 2, false bila pilihan 3)
+    const cariTersedia: boolean = pilihan === "2";
+    hasil = daftarAlat.filter((alat) => alat.tersedia === cariTersedia);
+  } else {
+    // Tidak -> tampilkan pesan "Pilihan tidak valid" -> kembali ke menu (M)
+    console.log("[PERINGATAN] Pilihan tidak valid! Kembali ke menu.");
+    return;
+  }
+
+  // Decision: ada data yang cocok?
+  // Ya -> tampilkan jumlah hasil dan tabel; Tidak -> pesan "Data tidak ditemukan" -> kembali ke menu (M)
+  tampilkanHasilCari(hasil);
 }
+
+// =========================================================
+// AKHIR FITUR SEARCH
+// =========================================================
 
 // =========================================================
 // FITUR SIMULASI SEWA
