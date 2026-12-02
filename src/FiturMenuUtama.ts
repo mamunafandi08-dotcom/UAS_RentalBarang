@@ -111,7 +111,7 @@ function main(): void {
         break;
       default:
 
-        console.log("[PERINGATAN] Pilihan menu tidak valid! Masukkan angka 0 sampai 6.");
+        console.log("[PERINGATAN] 6Pilihan menu tidak valid! Masukkan angka 0 sampai 6.");
         break;
     }
   }
