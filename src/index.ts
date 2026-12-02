@@ -326,12 +326,14 @@ function simulasiSewa(): void {
   const hari: number = Number(hariTeks);
 
   // Hitung subtotal = harga per hari x jumlah unit x lama sewa
-  const subtotal: number = alat.harga * jumlah * hari;
+  let subtotal: number = alat.harga;
+  subtotal *= jumlah;
+  subtotal *= hari;
 
   // Tentukan persentase diskon berdasarkan lama sewa
   let persenDiskon: number;
   if (hari >= 7) {
-    // Lama sewa 7 hari atau lebih -> diskon 20%
+    // Lama sewa 7 hari atau lebih -> diskon 20% 
     persenDiskon = 20;
   } else if (hari >= 3) {
     // Lama sewa 3 hari atau lebih -> diskon 10%
@@ -341,9 +343,15 @@ function simulasiSewa(): void {
     persenDiskon = 0;
   }
 
-  // Hitung nominal diskon dan total bayar (total bayar = subtotal - diskon)
-  const nominalDiskon: number = (subtotal * persenDiskon) / 100;
-  const totalBayar: number = subtotal - nominalDiskon;
+  // Hitung nominal diskon
+  let nominalDiskon: number = (subtotal * persenDiskon);
+  nominalDiskon /= 100;
+  
+  //Hitung total bayar
+  let totalBayar: number = 0
+  totalBayar += subtotal;
+  totalBayar -= nominalDiskon; 
+  
 
   // Tampilkan rincian subtotal, diskon, dan total bayar (stok tidak berubah, hanya simulasi) -> kembali ke menu (M)
   console.log("\n========== RINCIAN SEWA ==========");
