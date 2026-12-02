@@ -348,12 +348,12 @@ function simulasiSewa(): void {
   // Tampilkan rincian subtotal, diskon, dan total bayar (stok tidak berubah, hanya simulasi) -> kembali ke menu (M)
   console.log("\n========== RINCIAN SEWA ==========");
   console.log(`Alat        : ${alat.nama}`);
-  console.log(`Harga/Hari  : ${alat.harga}`);
+  console.log(`Harga/Hari  : Rp${alat.harga}`);
   console.log(`Jumlah      : ${jumlah} unit`);
   console.log(`Lama sewa   : ${hari} hari`);
-  console.log(`Subtotal    : ${subtotal}`);
-  console.log(`Diskon      : ${persenDiskon}% (${nominalDiskon})`);
-  console.log(`TOTAL BAYAR : ${totalBayar}`);
+  console.log(`Subtotal    : Rp${subtotal}`);
+  console.log(`Diskon      : ${persenDiskon}% (Rp${nominalDiskon})`);
+  console.log(`TOTAL BAYAR : Rp${totalBayar}`);
   console.log("==================================");
 }
 
