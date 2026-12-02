@@ -265,9 +265,51 @@ function ubahAlat(): void {
 
 // fungsi fitur lain (masih kerangka / placeholder)
 
+//function hapusAlat(): void {
+//  console.log("[INFO] Fitur Hapus Alat belum dibuat.");
+// =========================================================
+// FITUR DELETE (HAPUS ALAT)
+// Dibuat oleh : (ma'mun afandi)
+// =========================================================
+
 function hapusAlat(): void {
-  console.log("[INFO] Fitur Hapus Alat belum dibuat.");
+  console.log("\n--- Hapus Alat ---");
+
+  // Input ID alat yang ingin dihapus
+  const id: string = tanya("ID alat yang ingin dihapus: ");
+
+  // Cari ID tersebut di array
+  const alat: Alat | undefined = cariAlatBerdasarkanId(id);
+
+  // Decision: alat ditemukan?
+  if (alat === undefined) {
+    // Tidak -> tampilkan pesan "Alat tidak ditemukan" -> kembali ke menu (M)
+    console.log("[PERINGATAN] Alat tidak ditemukan! Kembali ke menu.");
+    return;
+  }
+
+  // Ya -> tampilkan nama alat dan minta konfirmasi penghapusan (y/n)
+  const jawaban: string = tanya(`Hapus alat "${alat.nama}"? (y/n): `).toLowerCase();
+
+  // Decision: jawaban = y?
+  if (jawaban === "y") {
+    // Ya -> hapus alat dari array
+    const indeks: number = daftarAlat.indexOf(alat);
+    daftarAlat.splice(indeks, 1);
+
+    // Tampilkan pesan alat berhasil dihapus -> kembali ke menu (M)
+    console.log(`[BERHASIL] Alat "${alat.nama}" berhasil dihapus.`);
+  } else {
+    // Tidak -> batalkan penghapusan (data tetap tersimpan)
+    // Tampilkan pesan penghapusan dibatalkan -> kembali ke menu (M)
+    console.log("[INFO] Penghapusan dibatalkan. Data alat tetap tersimpan.");
+  }
 }
+
+// =========================================================
+// AKHIR FITUR DELETE
+// =========================================================
+
 
 function cariAlat(): void {
   console.log("[INFO] Fitur Cari / Filter Alat belum dibuat.");
