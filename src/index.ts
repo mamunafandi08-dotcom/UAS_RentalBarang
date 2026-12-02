@@ -62,7 +62,7 @@ function tambahAlat(): void {
   console.log("\n--- Tambah Alat ---");
 
   // Input ID alat
-  const id: string = tanya("ID alat (contoh: A07): ");
+  const id: string = tanya("ID alat (contoh: A07): ") .toUpperCase();
 
   // Decision: ID kosong atau sudah dipakai alat lain?
   if (id === "" || daftarAlat.some((a) => a.id === id)) {
@@ -196,11 +196,74 @@ function lihatDaftarAlat(): void {
 // AKHIR FITUR READ
 // =========================================================
 
-// fungsi fitur lain (masih kerangka / placeholder)
+// =========================================================
+// FITUR UPDATE (UBAH HARGA / STOK)
+// Dibuat oleh : Agus Daniel Simorangkir
+// =========================================================
+
+// fungsi bantu: input boleh kosong (tidak diubah), kalau diisi harus bilangan bulat tidak negatif
+function kosongAtauValid(teks: string): boolean {
+  return teks === "" || bulatTidakNegatif(teks);
+}
 
 function ubahAlat(): void {
-  console.log("[INFO] Fitur Ubah Harga / Stok belum dibuat.");
+  console.log("\n--- Ubah Harga / Stok ---");
+
+  // Input ID alat yang ingin diubah
+  const id: string = tanya("ID alat yang ingin diubah: ");
+
+  // Cari ID tersebut di array
+  const alat: Alat | undefined = cariAlatBerdasarkanId(id);
+
+  // Decision: alat ditemukan?
+  if (alat === undefined) {
+    // Tidak -> tampilkan pesan "Alat tidak ditemukan" -> kembali ke menu (M)
+    console.log("[PERINGATAN] Alat tidak ditemukan! Kembali ke menu.");
+    return;
+  }
+
+  // Ya -> tampilkan nama, harga, dan stok alat saat ini
+  console.log(`\nNama        : ${alat.nama}`);
+  console.log(`Harga/Hari  : ${alat.harga}`);
+  console.log(`Stok        : ${alat.stok}`);
+
+  let hargaTeks: string, stokTeks: string;
+  let valid: boolean;
+
+  do {
+    // Input harga baru dan stok baru (boleh dikosongkan bila tidak diubah)
+    hargaTeks = tanya("\nHarga baru (kosongkan jika tidak diubah): ");
+    stokTeks = tanya("Stok baru (kosongkan jika tidak diubah): ");
+
+    // Decision: angka yang diisi bilangan bulat tidak negatif?
+    valid = kosongAtauValid(hargaTeks) && kosongAtauValid(stokTeks);
+
+    // Tidak -> pesan input tidak valid -> input ulang
+    if (!valid) {
+      console.log("[PERINGATAN] Input tidak valid! Angka harus bilangan bulat tidak negatif. Silakan input ulang.");
+    }
+  } while (!valid);
+
+  // Ganti nilai lama dengan nilai baru pada bagian yang diisi
+  if (hargaTeks !== "") {
+    alat.harga = Number(hargaTeks);
+  }
+  if (stokTeks !== "") {
+    alat.stok = Number(stokTeks);
+  }
+
+  // Perbarui status tersedia sesuai stok terbaru
+  alat.tersedia = alat.stok > 0;
+
+  // Tampilkan pesan data berhasil diperbarui -> kembali ke menu (M)
+  console.log(`[BERHASIL] Data alat "${alat.nama}" berhasil diperbarui.`);
 }
+
+// =========================================================
+// AKHIR FITUR UPDATE
+// =========================================================
+
+// fungsi fitur lain (masih kerangka / placeholder)
 
 function hapusAlat(): void {
   console.log("[INFO] Fitur Hapus Alat belum dibuat.");
@@ -262,4 +325,4 @@ function main(): void {
   console.log(`\nTerima kasih telah menggunakan ${SIPENDAKI}. Sampai jumpa!`);
 }
 
-main();
+main(); 

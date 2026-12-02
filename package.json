@@ -4,17 +4,25 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "tsc && node dist/FiturMenuUtama.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
+<<<<<<< HEAD
     "@types/node": "^26.6.6",
-    "@types/readline-sync": "^1.4.8"
+    "@types/readline-sync": "^1.4.8",
+=======
+    "@types/node": "^26.6.11",
+    "@types/readline-sync": "^1.4.8",
+    "ts-node": "^10.9.2",
+>>>>>>> a50eccab31447cf293fac5efa87efdf513144d3f
+    "typescript": "^7.0.2"
   },
   "dependencies": {
-    "typescript": "^7.0.2"
+    "readline-sync": "^1.4.10"
   }
 }
