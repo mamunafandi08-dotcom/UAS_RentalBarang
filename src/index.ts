@@ -274,6 +274,13 @@ function ubahAlat(): void {
 
 function hapusAlat(): void {
   console.log("\n--- Hapus Alat ---");
+  // Tampilkan tabel alat sebelum penghapusan agar ID mudah dilihat
+  if (daftarAlat.length === 0) {
+    // Tidak ada data -> tampilkan pesan -> kembali ke menu (M)
+    console.log("\n[INFO] Belum ada data alat.");
+    return;
+  }
+  tampilkanTabelAlat(); 
 
   // Input ID alat yang ingin dihapus
   const id: string = tanya("ID alat yang ingin dihapus: ");
@@ -295,10 +302,18 @@ function hapusAlat(): void {
   if (jawaban === "y") {
     // Ya -> hapus alat dari array
     const indeks: number = daftarAlat.indexOf(alat);
-    daftarAlat.splice(indeks, 1);
+    daftarAlat.splice(indeks, 1);  
 
     // Tampilkan pesan alat berhasil dihapus -> kembali ke menu (M)
     console.log(`[BERHASIL] Alat "${alat.nama}" berhasil dihapus.`);
+
+     // Tampilkan tabel alat yang masih tersimpan
+    if (daftarAlat.length === 0) {
+      console.log("\n[INFO] Belum ada data alat.");
+    } else {
+      tampilkanTabelAlat();
+    }
+    // -> kembali ke menu (M)
   } else {
     // Tidak -> batalkan penghapusan (data tetap tersimpan)
     // Tampilkan pesan penghapusan dibatalkan -> kembali ke menu (M)
@@ -374,7 +389,7 @@ function simulasiSewa(): void {
 
   // Tentukan persentase diskon berdasarkan lama sewa
   let persenDiskon: number;
-  if (hari >= 7) {
+  if (hari >= 7) { 
     // Lama sewa 7 hari atau lebih -> diskon 20% 
     persenDiskon = 20;
   } else if (hari >= 3) {
