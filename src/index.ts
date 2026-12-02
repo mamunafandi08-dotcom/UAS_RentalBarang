@@ -273,9 +273,93 @@ function cariAlat(): void {
   console.log("[INFO] Fitur Cari / Filter Alat belum dibuat.");
 }
 
-function simulasiSewa(): void {
-  console.log("[INFO] Fitur Simulasi Sewa belum dibuat.");
+// =========================================================
+// FITUR SIMULASI SEWA
+// =========================================================
+
+// fungsi bantu: cek bilangan bulat lebih dari 0
+function bulatPositif(teks: string): boolean {
+  return bulatTidakNegatif(teks) && Number(teks) > 0;
 }
+
+function simulasiSewa(): void {
+  console.log("\n--- Simulasi Sewa ---");
+
+  // Input ID alat yang ingin disewa
+  const id: string = tanya("ID alat yang ingin disewa: ");
+
+  // Cari alat tersebut di array
+  const alat: Alat | undefined = cariAlatBerdasarkanId(id);
+
+  // Decision: alat ditemukan?
+  if (alat === undefined) {
+    // Tidak -> tampilkan pesan alat tidak ditemukan -> kembali ke menu (M)
+    console.log("[PERINGATAN] Alat tidak ditemukan! Kembali ke menu.");
+    return;
+  }
+
+  // Ya -> input jumlah unit yang disewa
+  let jumlahTeks: string;
+  do {
+    jumlahTeks = tanya("Jumlah unit yang disewa: ");
+    if (!bulatPositif(jumlahTeks)) {
+      console.log("[PERINGATAN] Jumlah harus bilangan bulat lebih dari 0. Silakan input ulang.");
+    }
+  } while (!bulatPositif(jumlahTeks));
+  const jumlah: number = Number(jumlahTeks);
+
+  // Decision: jumlah unit melebihi stok?
+  if (jumlah > alat.stok) {
+    // Ya -> tampilkan pesan "Stok tidak cukup" -> kembali ke menu (M)
+    console.log("[PERINGATAN] Stok tidak cukup! Kembali ke menu.");
+    return;
+  }
+
+  // Tidak -> input lama sewa (hari)
+  let hariTeks: string;
+  do {
+    hariTeks = tanya("Lama sewa (hari): ");
+    if (!bulatPositif(hariTeks)) {
+      console.log("[PERINGATAN] Lama sewa harus bilangan bulat lebih dari 0. Silakan input ulang.");
+    }
+  } while (!bulatPositif(hariTeks));
+  const hari: number = Number(hariTeks);
+
+  // Hitung subtotal = harga per hari x jumlah unit x lama sewa
+  const subtotal: number = alat.harga * jumlah * hari;
+
+  // Tentukan persentase diskon berdasarkan lama sewa
+  let persenDiskon: number;
+  if (hari >= 7) {
+    // Lama sewa 7 hari atau lebih -> diskon 20%
+    persenDiskon = 20;
+  } else if (hari >= 3) {
+    // Lama sewa 3 hari atau lebih -> diskon 10%
+    persenDiskon = 10;
+  } else {
+    // Tanpa diskon (0%)
+    persenDiskon = 0;
+  }
+
+  // Hitung nominal diskon dan total bayar (total bayar = subtotal - diskon)
+  const nominalDiskon: number = (subtotal * persenDiskon) / 100;
+  const totalBayar: number = subtotal - nominalDiskon;
+
+  // Tampilkan rincian subtotal, diskon, dan total bayar (stok tidak berubah, hanya simulasi) -> kembali ke menu (M)
+  console.log("\n========== RINCIAN SEWA ==========");
+  console.log(`Alat        : ${alat.nama}`);
+  console.log(`Harga/Hari  : Rp${alat.harga}`);
+  console.log(`Jumlah      : ${jumlah} unit`);
+  console.log(`Lama sewa   : ${hari} hari`);
+  console.log(`Subtotal    : Rp${subtotal}`);
+  console.log(`Diskon      : ${persenDiskon}% (Rp${nominalDiskon})`);
+  console.log(`TOTAL BAYAR : Rp${totalBayar}`);
+  console.log("==================================");
+}
+
+// =========================================================
+// AKHIR FITUR SIMULASI SEWA
+// =========================================================
 
 // fungsi utama: menjalankan menu berulang sampai pengguna memilih keluar (0)
 function main(): void {
