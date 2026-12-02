@@ -185,4 +185,4 @@ function main(): void {
   console.log(`\nTerima kasih telah menggunakan ${SIPENDAKI}. Sampai jumpa!`);
 }
 
-main();
+main(); 
