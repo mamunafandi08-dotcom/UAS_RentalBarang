@@ -12,14 +12,9 @@
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
-<<<<<<< HEAD
-    "@types/node": "^26.6.6",
-    "@types/readline-sync": "^1.4.8",
-=======
     "@types/node": "^26.6.11",
     "@types/readline-sync": "^1.4.8",
     "ts-node": "^10.9.2",
->>>>>>> a50eccab31447cf293fac5efa87efdf513144d3f
     "typescript": "^7.0.2"
   },
   "dependencies": {
