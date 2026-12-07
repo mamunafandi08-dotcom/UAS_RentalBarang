@@ -110,6 +110,10 @@ function tambahAlat(): void {
 
   // Tampilkan pesan berhasil ditambahkan -> kembali ke menu (M)
   console.log(`[BERHASIL] Alat "${nama}" berhasil ditambahkan.`);
+
+  // Tampilkan tabel seluruh alat (termasuk alat yang baru ditambahkan) -> kembali ke menu (M)
+  console.log("\n[DATA SETELAH DITAMBAHKAN]");
+  tampilkanTabelAlat();
 }
 
 // =========================================================
@@ -208,6 +212,15 @@ function kosongAtauValid(teks: string): boolean {
 
 function ubahAlat(): void {
   console.log("\n--- Ubah Harga / Stok ---");
+    // Cek dulu apakah ada data
+  if (daftarAlat.length === 0) {
+    console.log("\n[INFO] Belum ada data alat.");
+    return;
+  }
+
+  // Tampilkan tabel SELURUH alat SEBELUM diubah
+  console.log("\n[DATA SEBELUM DIUBAH]");
+  tampilkanTabelAlat();
 
   // Input ID alat yang ingin diubah
   const id: string = tanya("ID alat yang ingin diubah: ");
@@ -226,6 +239,8 @@ function ubahAlat(): void {
   console.log(`\nNama        : ${alat.nama}`);
   console.log(`Harga/Hari  : ${alat.harga}`);
   console.log(`Stok        : ${alat.stok}`);
+
+  
 
   let hargaTeks: string, stokTeks: string;
   let valid: boolean;
@@ -257,19 +272,16 @@ function ubahAlat(): void {
 
   // Tampilkan pesan data berhasil diperbarui -> kembali ke menu (M)
   console.log(`[BERHASIL] Data alat "${alat.nama}" berhasil diperbarui.`);
+  // Tampilkan tabel data alat SESUDAH diubah
+  console.log("\n[DATA SESUDAH DIUBAH]");
+   tampilkanTabelAlat();
 }
 
 // =========================================================
 // AKHIR FITUR UPDATE
 // =========================================================
 
-// fungsi fitur lain (masih kerangka / placeholder)
-
-//function hapusAlat(): void {
-//  console.log("[INFO] Fitur Hapus Alat belum dibuat.");
-// =========================================================
 // FITUR DELETE (HAPUS ALAT)
-// Dibuat oleh : (ma'mun afandi)
 // =========================================================
 
 function hapusAlat(): void {
@@ -435,6 +447,10 @@ function bulatPositif(teks: string): boolean {
 
 function simulasiSewa(): void {
   console.log("\n--- Simulasi Sewa ---");
+
+  console.log("\n[DAFTAR ALAT]");
+  tampilkanTabelAlat();
+
 
   // Input ID alat yang ingin disewa
   const id: string = tanya("ID alat yang ingin disewa: ");
