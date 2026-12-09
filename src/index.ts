@@ -11,16 +11,17 @@ interface Alat {
   nama: string; 
   kategori: string;
   harga: number; // harga sewa per hari
-  stok: number;
-  tersedia: boolean;
+  stok: number; // jumlah unit yang tersedia
+  tersedia: boolean; // true bila stok > 0, false bila stok = 0
 }
 
 // fungsi bantu untuk meminta input dari pengguna
 function tanya(pesan: string): string {
+  // menampilkan pesan, membaca input, lalu membuang spasi di awal/akhir
   return readlineSync.question(pesan).trim();
 }
 
-// inisialisasi array daftarAlat berisi data awal alat pendakian
+// inisialisasi array daftarAlat berisi data awal alat pendakian (6 seed data)
 const daftarAlat: Alat[] = [
   { id: "A01", nama: "Tenda Dome 4 Orang", kategori: "Tenda", harga: 50000, stok: 5, tersedia: true },
   { id: "A02", nama: "Carrier 60L", kategori: "Tas", harga: 30000, stok: 8, tersedia: true },
@@ -55,6 +56,7 @@ function tampilkanMenu(): void {
 // fungsi bantu: cek bilangan bulat tidak negatif
 function bulatTidakNegatif(teks: string): boolean {
   const angka: number = Number(teks);
+  // teks tidak kosong, angkanya bulat, dan nilainya >= 0
   return teks !== "" && Number.isInteger(angka) && angka >= 0;
 }
 
@@ -75,6 +77,7 @@ function tambahAlat(): void {
   let nama: string, kategori: string, hargaTeks: string, stokTeks: string;
   let valid: boolean;
 
+// mengulangi input sampai semua valid
   do {
     nama = tanya("Nama alat: ");
     kategori = tanya("Kategori: ");
@@ -94,15 +97,16 @@ function tambahAlat(): void {
     }
   } while (!valid);
 
+// mengubah teks harga dan stok menjadi angka
   const harga: number = Number(hargaTeks);
   const stok: number = Number(stokTeks);
 
   // Decision: stok lebih dari 0?
   let tersedia: boolean;
   if (stok > 0) {
-    tersedia = true;   // Ya
+    tersedia = true;   // Ya: status tersedia = true
   } else {
-    tersedia = false;  // Tidak
+    tersedia = false;  // Tidak: status habis = false
   }
 
   // Simpan alat baru ke array daftarAlat
@@ -134,6 +138,7 @@ function cariAlatBerdasarkanId(id: string): Alat | undefined {
 function tampilkanTabelAlat(): void {
   const garis: string = "-".repeat(77);
 
+  // menampilkan header tabel
   console.log("\n" + garis);
   console.log(
     "ID".padEnd(6) +
@@ -178,6 +183,7 @@ function lihatDaftarAlat(): void {
     return;
   }
 
+  // menampilkan tabel seluruh alat
   tampilkanTabelAlat();
 
   const id: string = tanya("Masukkan ID alat untuk melihat detail (kosongkan untuk kembali): ");
@@ -186,6 +192,7 @@ function lihatDaftarAlat(): void {
     return;
   }
 
+  // mencari alat berdasarkan ID yang diinput
   const alat: Alat | undefined = cariAlatBerdasarkanId(id);
 
   if (alat === undefined) {
@@ -241,7 +248,7 @@ function ubahAlat(): void {
   console.log(`Stok        : ${alat.stok}`);
 
   
-
+// penampung input harga dan stok baru, serta status validitas input
   let hargaTeks: string, stokTeks: string;
   let valid: boolean;
 
@@ -324,6 +331,11 @@ function hapusAlat(): void {
       console.log("\n[INFO] Belum ada data alat.");
     } else {
       tampilkanTabelAlat();
+
+      // Decision: alat yang dihapus masih punya stok?
+      if (alat.stok > 0 && alat.tersedia) {
+        console.log(`[INFO] Catatan: alat yang dihapus masih memiliki stok ${alat.stok} unit.`);
+      }
     }
     // -> kembali ke menu (M)
   } else {
@@ -345,6 +357,7 @@ function hapusAlat(): void {
 function tampilkanTabelHasil(hasil: Alat[]): void {
   const garis: string = "-".repeat(77);
 
+  //header tabel
   console.log("\n" + garis);
   console.log(
     "ID".padEnd(6) +
@@ -377,6 +390,8 @@ function tampilkanHasilCari(hasil: Alat[]): void {
     return;
   }
 
+
+  // ada hasil -> tampilkan jumlah dan tabelnya
   console.log(`\n[INFO] Ditemukan ${hasil.length} alat.`);
   tampilkanTabelHasil(hasil);
 }
@@ -538,6 +553,7 @@ function simulasiSewa(): void {
 
 // fungsi utama: menjalankan menu berulang sampai pengguna memilih keluar (0)
 function main(): void {
+  //perulangan while untuk menampilkan menu berulang kali sampai pengguna memilih keluar (0)
   while (aplikasiAktif) {
     tampilkanMenu();
 
@@ -546,27 +562,33 @@ function main(): void {
 
     // memilih fitur berdasarkan input pengguna
     switch (pilihan) {
-      case "1":
+      case "1": 
+      //menu tambah alat
         tambahAlat();
         break;
 
       case "2":
+        //menu lihat daftar alat
         lihatDaftarAlat();
         break;
 
-      case "3":
+      case "3": 
+      // menu ubah harga / stok
         ubahAlat();
         break;
 
-      case "4":
+      case "4": 
+      // menu hapus alat
         hapusAlat();
         break;
 
-      case "5":
+      case "5": 
+      // menu cari / filter alat
         cariAlat();
         break;
 
-      case "6":
+      case "6": 
+      // menu simulasi sewa
         simulasiSewa();
         break;
 
@@ -575,12 +597,14 @@ function main(): void {
         aplikasiAktif = false;
         break;
 
-      default:
+      default: 
+      // Tampilkan tiga pilihan: 1. Cari nama/kategori, 2. Alat tersedia, 3. Alat habis
         console.log("[PERINGATAN] Pilihan menu tidak valid! Masukkan angka 0 sampai 6.");
         break;
     }
   }
 
+  // pesan penutup setelah pengguna memilih keluar (0)
   console.log(`\nTerima kasih telah menggunakan ${SIPENDAKI}. Sampai jumpa!`);
 }
 
